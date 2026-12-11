@@ -15,4 +15,6 @@ export const env = {
   jwtSecret: required('JWT_SECRET', nodeEnv === 'production' ? undefined : 'dev-only-secret-change-me'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
   corsOrigin: process.env.CORS_ORIGIN ?? '*',
+  seedDemo: process.env.SEED_DEMO === 'true',
+  adminPassword: process.env.ADMIN_PASSWORD || undefined,
 };

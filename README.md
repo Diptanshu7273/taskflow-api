@@ -10,6 +10,10 @@ A **production-ready REST API** built with **Node.js, Express 5 and MongoDB**: J
 
 > Built as a reference implementation of how I structure backend projects for clients.
 
+**🔗 Live demo:** _coming soon_ · log in with `demo@example.com` / `Demo1234`, then click **Authorize** in Swagger.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Diptanshu7273/taskflow-api)
+
 ---
 
 ## ✨ Features
@@ -25,8 +29,8 @@ A **production-ready REST API** built with **Node.js, Express 5 and MongoDB**: J
 | **Security** | Helmet, CORS, rate limiting (stricter on auth routes), body-size limits, no password leakage |
 | **Errors** | Centralized error handler with a consistent JSON error format |
 | **Docs** | **OpenAPI 3 / Swagger UI** at `/api-docs` |
-| **Testing** | 18 integration tests (Vitest + Supertest + in-memory MongoDB) |
-| **DevOps** | Dockerfile, docker-compose, GitHub Actions CI, graceful shutdown, health check |
+| **Testing** | 22 integration tests (Vitest + Supertest + in-memory MongoDB) |
+| **DevOps** | Dockerfile, docker-compose, Render blueprint, GitHub Actions CI, graceful shutdown, health check |
 
 ## 🧱 Tech Stack
 
@@ -73,6 +77,15 @@ npm run dev
 ```
 
 Demo accounts after seeding: `admin@example.com / Admin1234` and `demo@example.com / Demo1234`.
+
+### Option 3: Deploy to Render (free)
+
+1. Create a free **M0 cluster** on [MongoDB Atlas](https://www.mongodb.com/atlas). Under *Network Access* allow `0.0.0.0/0`, then copy the connection string and add a database name, e.g. `...mongodb.net/taskflow?retryWrites=true&w=majority`.
+2. Click **Deploy to Render** above (or *New → Blueprint* and pick this repo). Render reads [`render.yaml`](render.yaml).
+3. Paste the Atlas string into `MONGO_URI`. `JWT_SECRET` is generated for you. `ADMIN_PASSWORD` is optional.
+4. On first boot an empty database is filled with demo data (`SEED_DEMO=true`).
+
+> The free plan sleeps after 15 minutes idle, so the first request after that takes about 30–50 seconds.
 
 ### Run tests
 
@@ -141,6 +154,8 @@ curl "http://localhost:3000/api/v1/tasks?priority=high&sort=-createdAt&page=1&li
 | `JWT_SECRET` | dev-only value | **Required in production** |
 | `JWT_EXPIRES_IN` | `1d` | Token lifetime |
 | `CORS_ORIGIN` | `*` | Allowed origin(s) |
+| `SEED_DEMO` | `false` | Insert demo data on boot if the database is empty |
+| `ADMIN_PASSWORD` | – | If set, demo seeding also creates `admin@example.com` |
 
 ---
 

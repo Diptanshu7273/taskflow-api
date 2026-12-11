@@ -10,7 +10,7 @@ A **production-ready REST API** built with **Node.js, Express 5 and MongoDB**: J
 
 > Built as a reference implementation of how I structure backend projects for clients.
 
-**🔗 Live demo:** _coming soon_ · log in with `demo@example.com` / `Demo1234`, then click **Authorize** in Swagger.
+**🔗 Live demo: [taskflow-api-oq1w.onrender.com](https://taskflow-api-oq1w.onrender.com)** · log in with `demo@example.com` / `Demo1234`, then click **Authorize** in Swagger.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Diptanshu7273/taskflow-api)
 
@@ -29,7 +29,7 @@ A **production-ready REST API** built with **Node.js, Express 5 and MongoDB**: J
 | **Security** | Helmet, CORS, rate limiting (stricter on auth routes), body-size limits, no password leakage |
 | **Errors** | Centralized error handler with a consistent JSON error format |
 | **Docs** | **OpenAPI 3 / Swagger UI** at `/api-docs` |
-| **Testing** | 22 integration tests (Vitest + Supertest + in-memory MongoDB) |
+| **Testing** | 29 integration & unit tests (Vitest + Supertest + in-memory MongoDB) |
 | **DevOps** | Dockerfile, docker-compose, Render blueprint, GitHub Actions CI, graceful shutdown, health check |
 
 ## 🧱 Tech Stack
@@ -85,7 +85,7 @@ Demo accounts after seeding: `admin@example.com / Admin1234` and `demo@example.c
 3. Paste the Atlas string into `MONGO_URI`. `JWT_SECRET` is generated for you. `ADMIN_PASSWORD` is optional.
 4. On first boot an empty database is filled with demo data (`SEED_DEMO=true`).
 
-> The free plan sleeps after 15 minutes idle, so the first request after that takes about 30–50 seconds.
+> The live demo runs on Render's free plan, which sleeps after 15 minutes idle, so the first request after that takes about 30–50 seconds.
 
 ### Run tests
 
